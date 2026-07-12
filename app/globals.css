@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gold: #C9A84C;
+  --gold-light: #E8C96D;
+  --gold-dark: #9B7A28;
+  --brown-dark: #2C1A0E;
+  --brown-mid: #4A2E17;
+  --brown-light: #7C4A2A;
+  --cream: #FDF6E3;
+  --cream-dark: #F5E6C8;
+  --text-dark: #1C1008;
+  --text-muted: #8B6E52;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  font-family: 'Sarabun', 'Noto Serif Thai', sans-serif;
+  overflow-x: hidden;
 }
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+/* Thai decorative border pattern */
+.thai-border {
+  border-top: 3px solid var(--gold);
+  position: relative;
+}
+.thai-border::before {
+  content: '❖';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--cream);
+  color: var(--gold);
+  padding: 0 12px;
+  font-size: 18px;
+}
+
+/* Section divider */
+.divider-thai {
+  text-align: center;
+  position: relative;
+  margin: 0 auto 3rem;
+  max-width: 200px;
+}
+.divider-thai::before,
+.divider-thai::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+.divider-thai::before { left: 0; }
+.divider-thai::after {
+  right: 0;
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-fade-in { animation: fadeInUp 0.8s ease forwards; }
